@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storing and Changing a Variable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f7ff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #005bbb;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    button {
+      background: #0077ee;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #005bbb;
+    }
+
+    #valueDisplay {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .explanation {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>Learning About Variables!</h1>
+  <div class="card">
+    <p class="explanation">
+      A <strong>variable</strong> is like a box where you can store a value, such as a number.
+      You can also change what's inside the box anytime you want!
+    </p>
+
+    <p class="explanation">
+      In this widget, we have a variable called <strong>myNumber</strong>.
+      Click the buttons below to store or change its value.
+    </p>
+
+    <div id="valueDisplay">myNumber = ?</div>
+
+    <button onclick="setInitial()">Set myNumber to 5</button>
+    <button onclick="addOne()">Add 1 to myNumber</button>
+    <button onclick="doubleIt()">Double myNumber</button>
+  </div>
+
+  <script>
+    let myNumber;
+
+    function updateDisplay() {
+      document.getElementById("valueDisplay").innerText = "myNumber = " + myNumber;
+    }
+
+    function setInitial() {
+      myNumber = 5;
+      updateDisplay();
+    }
+
+    function addOne() {
+      if (myNumber === undefined) myNumber = 0;
+      myNumber = myNumber + 1;
+      updateDisplay();
+    }
+
+    function doubleIt() {
+      if (myNumber === undefined) myNumber = 0;
+      myNumber = myNumber * 2;
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>
